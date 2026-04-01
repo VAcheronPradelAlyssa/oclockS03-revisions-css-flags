@@ -1,0 +1,296 @@
+/* Drapeau de l'Ukraine */
+.ukraine .bande {
+    /* Chaque bande fait la moitié du drapeau en hauteur. Comme ce sont des blocs, ils s'empilent naturellement. */
+    height: 50%;
+}
+.ukraine .bleu {
+    background: #005bbb;
+}
+.ukraine .jaune {
+    background: #ffd500;
+}
+
+/* --------------------*/
+
+/* Drapeau de l'Italie */
+.italie {
+    /* On met un display: flex pour mettre les bandes côte à côte */
+    display: flex;
+}
+.italie .bande {
+    /* Chaque bande fait un tiers de la largeur */
+    width: calc(100% / 3);
+}
+.vert {
+    background: #009246;
+}
+.rouge {
+    background: #ce2b37;
+}
+/* --------------------*/
+
+
+/* Drapeau du Vietnam */
+.vietnam {
+    display: flex;
+    background: #da251d;
+    /* Le drapeau est en flex et contient un élément, on utilise justify-content pour le centrer sur l'axe X et align-items sur l'axe Y */
+    justify-content: center;
+    align-items: center;
+}
+/* --------------------*/
+
+/* Drapeau du Bénin */
+.benin {
+    /* La position relative permet de dire que les enfants en position absolute seront basé sur cet élément. */
+    position: relative;
+}
+.benin .bande {
+    height: 50%;
+}
+.benin .rouge {
+    background: #e90929;
+}
+.benin .jaune{ 
+    background: #fcd20f;
+}
+.benin .vert{
+    background: #008850;
+    /* On met en position absolute pour le caler à gauche, en haut et en bas du drapeau */
+    position: absolute;
+    /* 2/5 = 40% */
+    width: 40%;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+/* --------------------*/
+
+
+/* Drapeau de la Lettonie */
+.lettonie .rouge {
+    /* Il y a 2 bandes rouges et une blanche. Sachant qu'une rouge vaut deux blanches en hauteur. 
+    C'est comme si on avait 5 bandes blanches. Donc une bande blanche  vaut 20% de la hauteur. */
+   height: 40%;
+   background: #9f2d36;
+}
+.lettonie .blanc {
+   height: 20%;
+   background: #FFF;
+}
+
+/* --------------------*/
+
+
+/* Drapeau du  Pérou */
+.perou {
+    /* Pas de bande du milieu cette fois. On joue sur l'aligment des deux bandes rouges pour les placer au début et à la fin de l'élément en flex. */
+    display: flex;
+    justify-content: space-between
+}
+.perou .rouge {
+   width: calc(100% / 3);
+   background: #d91023;
+}
+
+/* --------------------*/
+
+/* Drapeau du Sénégal */
+.senegal {
+    display: flex;
+}
+.senegal .bande {
+    width: calc(100% / 3);
+}
+.senegal .vert {
+    background:#00863d;
+}
+.senegal .jaune {
+    background:#fdf040;
+    display: flex;
+    /* On utilise justify-content pour  centrer  l'étoile sur l'axe X et align-items sur l'axe Y  de la bande jaune. */
+    justify-content: center;
+    align-items: center;
+}
+.senegal .rouge {
+    background:#e4141e;
+}
+
+/* --------------------*/
+
+/* Drapeau du Costa Rica */
+
+.costa_rica .rouge {
+    background: #cf0921;
+}
+.costa_rica .bleu {
+    background: #002780;
+}
+
+/*-------------------*/
+/* Version sans flex */
+/*-------------------*/
+
+/* Chaque bande fait 1/6 de la hauteur du drapeau */
+/* La rouge en fait 2/6, soit 1/3. */
+
+/* .costa_rica .bande {
+    height: calc(100% / 6);  
+}
+.costa_rica .rouge {
+    height: calc(100% / 3); 
+} */
+
+/*-------------------*/
+/* Version avec flex */
+/*-------------------*/
+
+.costa_rica {
+    display: flex;
+    /* On passe l'élément en flex et on met la direction en colonne pour que chaque bande passe  l'une sous l'autre */
+    flex-direction: column; 
+}
+.costa_rica .bande {
+    /* https://developer.mozilla.org/fr/docs/Web/CSS/flex-grow */
+    /* Flex-grow permet de définir la taille de base de l'élément. Un élément avec un flex-grow à 2 sera 2 fois plus large que les éléments à 1. */
+    flex-grow: 1;
+}
+.costa_rica .rouge {
+    flex-grow: 2;
+}
+/* --------------------*/
+
+
+
+
+/* Drapeau du Suriname */
+.suriname {
+    position: relative;
+}
+
+.suriname .vert {
+    background:#347f3d;
+    height: 20%;
+}
+
+.suriname .blanc {
+    background:#fff;
+    height: 10%;
+}
+.suriname .rouge {
+    background:#b60329;
+    height: 40%;
+
+    display: flex;
+    /* Toujours l'alignement ! */
+    justify-content: center;
+    align-items: center;
+}
+
+/* --------------------*/
+
+/* Drapeau du Chili */
+.chili {
+    position: relative;
+}
+
+.chili .bande{
+    height: 50%;
+}
+.chili .blanc {
+    background:#fff;
+}
+.chili .carre {
+    /* On positionne le carré en absolute et on centre son étoile */
+    width: 35%;
+    height: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background:#0036a7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.chili .rouge {
+    background:#d62718;
+}
+
+/* --------------------*/
+
+
+
+
+/* Drapeau du Togo */
+.togo {
+    position: relative;
+}
+
+.togo .bande{
+    height: 20%;
+}
+.togo .vert {
+    background:#006a4d;
+}
+.togo .jaune {
+    background:#ffcf00;
+}
+.togo .carre {
+    width: 35%;
+    height: 60%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background:#d30731;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --------------------*/
+
+
+/* Drapeau de la Grèce */ 
+
+.grece {
+    position: relative;
+}
+.grece .rayure {
+    height: calc(100% / 9);
+    width: 100%;
+}
+.grece .croix {
+position: absolute;
+background: #FFF;
+/* Le carré fait 5 barres sur 9, soit environ 55.5555% */
+height: 55.5555%;
+width: 35%;
+top: 0;
+left: 0;
+}
+.grece .bleu {
+    background: #0d5eaf;
+}
+.grece .croix .bleu {
+/* Chaque carré bleu autour de la croix fait 2 bandes de large. Si on ajoute la croix blanche, ça fait 5 bandes. Donc un carré vaut 40% de la hauteur. */
+height: 40%;
+width: 40%;
+position: absolute;
+}
+.grece .croix .bleu:nth-child(2) {
+    /* On place chaque carré à chaque coin */
+top: 0;
+right: 0;
+}
+
+.grece .croix .bleu:nth-child(3) {
+bottom: 0;
+right: 0;
+}
+
+.grece .croix .bleu:nth-child(4) {
+bottom: 0;
+left: 0;
+}
+
+/* ------------------*/
